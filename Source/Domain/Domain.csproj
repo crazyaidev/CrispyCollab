@@ -5,7 +5,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Shared\" />
+    <Folder Include="Aggregates\" />
+    <Folder Include="Shared\ValueObjects\" />
   </ItemGroup>
 
 </Project>
