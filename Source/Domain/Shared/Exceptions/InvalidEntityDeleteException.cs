@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Domain.Shared.Exceptions
 {
-    public class InvalidEntityDeleteException : Exception
+    public class InvalidEntityDeleteException : DomainException
     {
         public InvalidEntityDeleteException(string message) : base(message)
         {
