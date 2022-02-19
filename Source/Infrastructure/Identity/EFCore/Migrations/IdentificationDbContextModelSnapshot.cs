@@ -124,6 +124,38 @@ namespace Infrastructure.Migrations
                     b.ToTable("ApplicationUserTenant");
                 });
 
+            modelBuilder.Entity("Infrastructure.Identity.Entities.InvitedUser", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("InvitedUser");
+                });
+
+            modelBuilder.Entity("Infrastructure.Identity.Entities.TenantInvitedUser", b =>
+                {
+                    b.Property<Guid>("InvitedUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Role")
+                        .HasColumnType("int");
+
+                    b.HasKey("InvitedUserId", "TenantId");
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("TenantInvitedUser");
+                });
+
             modelBuilder.Entity("Infrastructure.Identity.Tenant", b =>
                 {
                     b.Property<Guid>("Id")
@@ -313,6 +345,25 @@ namespace Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Infrastructure.Identity.Entities.TenantInvitedUser", b =>
+                {
+                    b.HasOne("Infrastructure.Identity.Entities.InvitedUser", "User")
+                        .WithMany("InvitedTenants")
+                        .HasForeignKey("InvitedUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Infrastructure.Identity.Tenant", "Tenant")
+                        .WithMany("InvitedUsers")
+                        .HasForeignKey("TenantId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Tenant");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>", null)
@@ -387,8 +438,15 @@ namespace Infrastructure.Migrations
                     b.Navigation("Tokens");
                 });
 
+            modelBuilder.Entity("Infrastructure.Identity.Entities.InvitedUser", b =>
+                {
+                    b.Navigation("InvitedTenants");
+                });
+
             modelBuilder.Entity("Infrastructure.Identity.Tenant", b =>
                 {
+                    b.Navigation("InvitedUsers");
+
                     b.Navigation("Members");
                 });
 #pragma warning restore 612, 618
