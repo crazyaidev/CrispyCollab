@@ -121,7 +121,7 @@ namespace Infrastructure.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("ApplicationUserTenant");
+                    b.ToTable("ApplicationUserTenants");
                 });
 
             modelBuilder.Entity("Infrastructure.Identity.Entities.InvitedUser", b =>
@@ -162,10 +162,10 @@ namespace Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("IconUri")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<byte[]>("IconData")
+                        .HasColumnType("varbinary(max)");
 
-                    b.Property<string>("Name")
+                    b.Property<string>("NameIdentitifer")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("Plan")
