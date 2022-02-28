@@ -74,6 +74,9 @@ namespace Infrastructure.Identity.EFCore.Migrations
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("StripeCustomerId")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("TabsOpen")
                         .HasColumnType("int");
 
@@ -99,8 +102,10 @@ namespace Infrastructure.Identity.EFCore.Migrations
 
             modelBuilder.Entity("Infrastructure.Identity.ApplicationUserTeam", b =>
                 {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TeamId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("Role")
@@ -109,51 +114,11 @@ namespace Infrastructure.Identity.EFCore.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
-                    b.Property<Guid>("TeamId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.HasKey("Id");
+                    b.HasKey("UserId", "TeamId");
 
                     b.HasIndex("TeamId");
-
-                    b.HasIndex("UserId");
 
                     b.ToTable("ApplicationUserTeams");
-                });
-
-            modelBuilder.Entity("Infrastructure.Identity.Entities.InvitedUser", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Email")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("InvitedUser");
-                });
-
-            modelBuilder.Entity("Infrastructure.Identity.Entities.TeamInvitedUser", b =>
-                {
-                    b.Property<Guid>("InvitedUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("TeamId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<int>("Role")
-                        .HasColumnType("int");
-
-                    b.HasKey("InvitedUserId", "TeamId");
-
-                    b.HasIndex("TeamId");
-
-                    b.ToTable("TeamInvitedUser");
                 });
 
             modelBuilder.Entity("Infrastructure.Identity.Team", b =>
@@ -345,25 +310,6 @@ namespace Infrastructure.Identity.EFCore.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Infrastructure.Identity.Entities.TeamInvitedUser", b =>
-                {
-                    b.HasOne("Infrastructure.Identity.Entities.InvitedUser", "User")
-                        .WithMany("InvitedTeams")
-                        .HasForeignKey("InvitedUserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Infrastructure.Identity.Team", "Team")
-                        .WithMany("InvitedUsers")
-                        .HasForeignKey("TeamId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Team");
-
-                    b.Navigation("User");
-                });
-
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>", null)
@@ -438,15 +384,8 @@ namespace Infrastructure.Identity.EFCore.Migrations
                     b.Navigation("Tokens");
                 });
 
-            modelBuilder.Entity("Infrastructure.Identity.Entities.InvitedUser", b =>
-                {
-                    b.Navigation("InvitedTeams");
-                });
-
             modelBuilder.Entity("Infrastructure.Identity.Team", b =>
                 {
-                    b.Navigation("InvitedUsers");
-
                     b.Navigation("Members");
                 });
 #pragma warning restore 612, 618
