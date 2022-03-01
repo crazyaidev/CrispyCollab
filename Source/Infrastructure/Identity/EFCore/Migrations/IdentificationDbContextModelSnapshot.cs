@@ -121,6 +121,32 @@ namespace Infrastructure.Identity.EFCore.Migrations
                     b.ToTable("ApplicationUserTeams");
                 });
 
+            modelBuilder.Entity("Infrastructure.Identity.Entities.SubscriptionPlan", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("PlanType")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("StripeSubscriptionId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("SubscriptionPlans");
+                });
+
             modelBuilder.Entity("Infrastructure.Identity.Team", b =>
                 {
                     b.Property<Guid>("Id")
@@ -133,10 +159,12 @@ namespace Infrastructure.Identity.EFCore.Migrations
                     b.Property<string>("NameIdentitifer")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("Plan")
-                        .HasColumnType("int");
+                    b.Property<Guid>("SubscriptionPlanId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("SubscriptionPlanId");
 
                     b.ToTable("Teams");
                 });
@@ -310,6 +338,17 @@ namespace Infrastructure.Identity.EFCore.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Infrastructure.Identity.Team", b =>
+                {
+                    b.HasOne("Infrastructure.Identity.Entities.SubscriptionPlan", "SubscriptionPlan")
+                        .WithMany("SubscribedTeams")
+                        .HasForeignKey("SubscriptionPlanId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SubscriptionPlan");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>", null)
@@ -382,6 +421,11 @@ namespace Infrastructure.Identity.EFCore.Migrations
                     b.Navigation("Memberships");
 
                     b.Navigation("Tokens");
+                });
+
+            modelBuilder.Entity("Infrastructure.Identity.Entities.SubscriptionPlan", b =>
+                {
+                    b.Navigation("SubscribedTeams");
                 });
 
             modelBuilder.Entity("Infrastructure.Identity.Team", b =>
