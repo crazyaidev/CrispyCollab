@@ -142,6 +142,9 @@ namespace Infrastructure.Identity.EFCore.Migrations
                     b.Property<string>("StripeSubscriptionId")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("TrialPeriodDays")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.ToTable("SubscriptionPlans");
