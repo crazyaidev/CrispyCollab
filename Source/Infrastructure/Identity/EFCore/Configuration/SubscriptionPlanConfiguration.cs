@@ -13,7 +13,7 @@ namespace Infrastructure.Identity.EFCore.Configuration
     {
         public void Configure(EntityTypeBuilder<SubscriptionPlan> builder)
         {
-            builder.HasMany(x => x.SubscribedTeams)
+            builder.HasMany(x => x.Subscriptions)
                 .WithOne(x => x.SubscriptionPlan)
                 .HasForeignKey(x => x.SubscriptionPlanId);
         }
