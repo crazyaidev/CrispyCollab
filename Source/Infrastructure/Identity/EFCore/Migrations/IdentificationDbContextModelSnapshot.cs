@@ -111,7 +111,7 @@ namespace Infrastructure.Identity.EFCore.Migrations
                     b.Property<int>("Role")
                         .HasColumnType("int");
 
-                    b.Property<int>("Status")
+                    b.Property<int>("SelectionStatus")
                         .HasColumnType("int");
 
                     b.HasKey("UserId", "TeamId");
