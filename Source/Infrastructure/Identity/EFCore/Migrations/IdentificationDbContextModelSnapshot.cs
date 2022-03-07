@@ -187,10 +187,7 @@ namespace Infrastructure.Identity.EFCore.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<byte[]>("IconData")
-                        .HasColumnType("varbinary(max)");
-
-                    b.Property<string>("NameIdentitifer")
+                    b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<Guid>("SubscriptionId")
