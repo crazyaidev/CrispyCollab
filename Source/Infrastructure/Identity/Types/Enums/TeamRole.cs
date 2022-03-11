@@ -9,7 +9,6 @@ namespace Infrastructure.Identity
     public enum TeamRole
     {
         Admin,
-        User,
-        Invited
+        User
     }
 }
