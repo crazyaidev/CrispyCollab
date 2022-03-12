@@ -126,6 +126,39 @@ namespace Infrastructure.Migrations
                     b.ToTable("ApplicationUserTeams");
                 });
 
+            modelBuilder.Entity("Infrastructure.Identity.Entities.Notification", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatorId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Message")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("TeamId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.Property<int>("VisibleTo")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatorId");
+
+                    b.HasIndex("TeamId");
+
+                    b.ToTable("Notifications");
+                });
+
             modelBuilder.Entity("Infrastructure.Identity.Entities.Subscription", b =>
                 {
                     b.Property<Guid>("Id")
@@ -197,9 +230,6 @@ namespace Infrastructure.Migrations
 
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<Guid>("SubscriptionId")
-                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
@@ -385,6 +415,25 @@ namespace Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Infrastructure.Identity.Entities.Notification", b =>
+                {
+                    b.HasOne("Infrastructure.Identity.ApplicationUser", "Creator")
+                        .WithMany("CreatedNotifications")
+                        .HasForeignKey("CreatorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Infrastructure.Identity.Team", "Team")
+                        .WithMany("Notifications")
+                        .HasForeignKey("TeamId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Creator");
+
+                    b.Navigation("Team");
+                });
+
             modelBuilder.Entity("Infrastructure.Identity.Entities.Subscription", b =>
                 {
                     b.HasOne("Infrastructure.Identity.Entities.SubscriptionPlan", "SubscriptionPlan")
@@ -482,6 +531,8 @@ namespace Infrastructure.Migrations
                 {
                     b.Navigation("Claims");
 
+                    b.Navigation("CreatedNotifications");
+
                     b.Navigation("CreatedTeams");
 
                     b.Navigation("Logins");
@@ -499,6 +550,8 @@ namespace Infrastructure.Migrations
             modelBuilder.Entity("Infrastructure.Identity.Team", b =>
                 {
                     b.Navigation("Members");
+
+                    b.Navigation("Notifications");
 
                     b.Navigation("SelectedByUsers");
 
