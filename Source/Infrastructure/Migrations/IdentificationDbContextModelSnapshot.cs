@@ -126,7 +126,7 @@ namespace Infrastructure.Migrations
                     b.ToTable("ApplicationUserTeams");
                 });
 
-            modelBuilder.Entity("Infrastructure.Identity.Entities.Notification", b =>
+            modelBuilder.Entity("Infrastructure.Identity.Entities.AdminNotification", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -147,16 +147,13 @@ namespace Infrastructure.Migrations
                     b.Property<int>("Type")
                         .HasColumnType("int");
 
-                    b.Property<int>("VisibleTo")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
                     b.HasIndex("CreatorId");
 
                     b.HasIndex("TeamId");
 
-                    b.ToTable("Notifications");
+                    b.ToTable("AdminNotifications");
                 });
 
             modelBuilder.Entity("Infrastructure.Identity.Entities.Subscription", b =>
@@ -415,7 +412,7 @@ namespace Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Infrastructure.Identity.Entities.Notification", b =>
+            modelBuilder.Entity("Infrastructure.Identity.Entities.AdminNotification", b =>
                 {
                     b.HasOne("Infrastructure.Identity.ApplicationUser", "Creator")
                         .WithMany("CreatedNotifications")
