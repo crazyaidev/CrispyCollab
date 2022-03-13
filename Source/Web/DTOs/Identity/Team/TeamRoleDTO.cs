@@ -9,7 +9,6 @@ namespace Common.Identity.UserTeam
     public enum TeamRoleDTO
     {
         Admin,
-        User,
-        Invited
+        User
     }
 }
