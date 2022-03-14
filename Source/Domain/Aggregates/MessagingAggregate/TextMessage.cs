@@ -6,7 +6,9 @@ using System.Threading.Tasks;
 
 namespace Domain.Aggregates.MessagingAggregate
 {
-    internal class TextMessage : Message
+    public class TextMessage : Message
     {
+        public string Content { get; set; }
+
     }
 }
