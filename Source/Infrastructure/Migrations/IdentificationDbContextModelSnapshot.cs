@@ -22,6 +22,120 @@ namespace Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder, 1L, 1);
 
+            modelBuilder.Entity("Domain.Aggregates.ChannelAggregate.Channel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("Created")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<bool>("IsSoftDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset>("LastUpdated")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .HasColumnType("varbinary(max)");
+
+                    b.Property<Guid>("TeamId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Channel");
+                });
+
+            modelBuilder.Entity("Domain.Aggregates.MessagingAggregate.Message", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ApproachId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("ChannelId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("Created")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<bool>("IsSoftDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset>("LastUpdated")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("MessageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("RowVersion")
+                        .HasColumnType("varbinary(max)");
+
+                    b.Property<Guid>("TeamId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TopicId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChannelId");
+
+                    b.HasIndex("MessageId");
+
+                    b.ToTable("Message");
+                });
+
+            modelBuilder.Entity("Domain.Aggregates.MessagingAggregate.MessageReaction", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("Created")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<bool>("IsSoftDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset>("LastUpdated")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("MessageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("MyProperty")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("RowVersion")
+                        .HasColumnType("varbinary(max)");
+
+                    b.Property<Guid>("TeamId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MessageId");
+
+                    b.ToTable("MessageReaction");
+                });
+
             modelBuilder.Entity("Infrastructure.Identity.ApplicationUser", b =>
                 {
                     b.Property<Guid>("Id")
@@ -156,6 +270,26 @@ namespace Infrastructure.Migrations
                     b.ToTable("AdminNotifications");
                 });
 
+            modelBuilder.Entity("Infrastructure.Identity.Entities.AuthScheme", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("DisplayName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Handler")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AuthScheme");
+                });
+
             modelBuilder.Entity("Infrastructure.Identity.Entities.Subscription", b =>
                 {
                     b.Property<Guid>("Id")
@@ -214,6 +348,21 @@ namespace Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("SubscriptionPlans");
+                });
+
+            modelBuilder.Entity("Infrastructure.Identity.Entities.TeamAuthScheme", b =>
+                {
+                    b.Property<Guid>("AuthSchemeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TeamId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("AuthSchemeId", "TeamId");
+
+                    b.HasIndex("TeamId");
+
+                    b.ToTable("TeamAuthScheme");
                 });
 
             modelBuilder.Entity("Infrastructure.Identity.Team", b =>
@@ -385,6 +534,24 @@ namespace Infrastructure.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Domain.Aggregates.MessagingAggregate.Message", b =>
+                {
+                    b.HasOne("Domain.Aggregates.ChannelAggregate.Channel", null)
+                        .WithMany("MyProperty")
+                        .HasForeignKey("ChannelId");
+
+                    b.HasOne("Domain.Aggregates.MessagingAggregate.Message", null)
+                        .WithMany("AnswerMessages")
+                        .HasForeignKey("MessageId");
+                });
+
+            modelBuilder.Entity("Domain.Aggregates.MessagingAggregate.MessageReaction", b =>
+                {
+                    b.HasOne("Domain.Aggregates.MessagingAggregate.Message", null)
+                        .WithMany("Reactions")
+                        .HasForeignKey("MessageId");
+                });
+
             modelBuilder.Entity("Infrastructure.Identity.ApplicationUser", b =>
                 {
                     b.HasOne("Infrastructure.Identity.Team", "SelectedTeam")
@@ -446,6 +613,25 @@ namespace Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("SubscriptionPlan");
+
+                    b.Navigation("Team");
+                });
+
+            modelBuilder.Entity("Infrastructure.Identity.Entities.TeamAuthScheme", b =>
+                {
+                    b.HasOne("Infrastructure.Identity.Entities.AuthScheme", "AuthScheme")
+                        .WithMany()
+                        .HasForeignKey("AuthSchemeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Infrastructure.Identity.Team", "Team")
+                        .WithMany("SupportedAuthSchemes")
+                        .HasForeignKey("TeamId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AuthScheme");
 
                     b.Navigation("Team");
                 });
@@ -524,6 +710,18 @@ namespace Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Domain.Aggregates.ChannelAggregate.Channel", b =>
+                {
+                    b.Navigation("MyProperty");
+                });
+
+            modelBuilder.Entity("Domain.Aggregates.MessagingAggregate.Message", b =>
+                {
+                    b.Navigation("AnswerMessages");
+
+                    b.Navigation("Reactions");
+                });
+
             modelBuilder.Entity("Infrastructure.Identity.ApplicationUser", b =>
                 {
                     b.Navigation("Claims");
@@ -553,6 +751,8 @@ namespace Infrastructure.Migrations
                     b.Navigation("SelectedByUsers");
 
                     b.Navigation("Subscription");
+
+                    b.Navigation("SupportedAuthSchemes");
                 });
 #pragma warning restore 612, 618
         }
