@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Domain.Aggregates.MessagingAggregate
+namespace Domain.Aggregates.ChannelAggregate
 {
     public class Message : Entity
     {
@@ -15,5 +15,6 @@ namespace Domain.Aggregates.MessagingAggregate
         public string Text { get; set; }
         public bool HasDerivedTopic { get; set; }
         public string DerivedTopicId { get; set; }
+        public List<MakeTopicVote> MakeTopicVotes { get; set; }
     }
 }
