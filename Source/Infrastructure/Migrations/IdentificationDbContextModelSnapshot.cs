@@ -290,6 +290,35 @@ namespace Infrastructure.Migrations
                     b.ToTable("AuthScheme");
                 });
 
+            modelBuilder.Entity("Infrastructure.Identity.Entities.OpenIdOptions", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AuthSchemeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Authority")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ClientId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ClientSecret")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ResponseType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuthSchemeId")
+                        .IsUnique();
+
+                    b.ToTable("OpenIdOptions");
+                });
+
             modelBuilder.Entity("Infrastructure.Identity.Entities.Subscription", b =>
                 {
                     b.Property<Guid>("Id")
@@ -598,6 +627,17 @@ namespace Infrastructure.Migrations
                     b.Navigation("Team");
                 });
 
+            modelBuilder.Entity("Infrastructure.Identity.Entities.OpenIdOptions", b =>
+                {
+                    b.HasOne("Infrastructure.Identity.Entities.AuthScheme", "AuthScheme")
+                        .WithOne("OpenIdOptions")
+                        .HasForeignKey("Infrastructure.Identity.Entities.OpenIdOptions", "AuthSchemeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AuthScheme");
+                });
+
             modelBuilder.Entity("Infrastructure.Identity.Entities.Subscription", b =>
                 {
                     b.HasOne("Infrastructure.Identity.Entities.SubscriptionPlan", "SubscriptionPlan")
@@ -735,6 +775,11 @@ namespace Infrastructure.Migrations
                     b.Navigation("Memberships");
 
                     b.Navigation("Tokens");
+                });
+
+            modelBuilder.Entity("Infrastructure.Identity.Entities.AuthScheme", b =>
+                {
+                    b.Navigation("OpenIdOptions");
                 });
 
             modelBuilder.Entity("Infrastructure.Identity.Entities.SubscriptionPlan", b =>
