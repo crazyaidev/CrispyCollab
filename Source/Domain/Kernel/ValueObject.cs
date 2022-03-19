@@ -8,6 +8,7 @@ namespace Domain.Kernel
 {
     public record ValueObject
     {
+        public Guid TeamId { get; set; }
         public Guid CreatedByUserId { get; set; }
     }
 }
