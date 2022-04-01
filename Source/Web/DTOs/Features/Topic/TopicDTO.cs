@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Common.Features.Topic
 {
-    internal class TopicDTO
+    public class TopicDTO
     {
     }
 }
