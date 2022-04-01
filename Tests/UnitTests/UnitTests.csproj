@@ -24,4 +24,11 @@
     <ProjectReference Include="..\..\Source\Infrastructure\Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Application\ChannelAggregate\" />
+    <Folder Include="Application\TopicAggregate\" />
+    <Folder Include="Domain\ChannelAggregate\" />
+    <Folder Include="Domain\TopicAggregate\" />
+  </ItemGroup>
+
 </Project>
