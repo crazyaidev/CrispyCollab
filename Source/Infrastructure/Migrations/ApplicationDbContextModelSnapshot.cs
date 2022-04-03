@@ -34,14 +34,14 @@ namespace Infrastructure.Migrations
                     b.Property<Guid>("CreatedByUserId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<bool>("IsAnonymous")
-                        .HasColumnType("bit");
-
                     b.Property<bool>("IsSoftDeleted")
                         .HasColumnType("bit");
 
                     b.Property<DateTimeOffset>("LastUpdated")
                         .HasColumnType("datetimeoffset");
+
+                    b.Property<bool>("MessagesAreAnonymous")
+                        .HasColumnType("bit");
 
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
@@ -63,7 +63,7 @@ namespace Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid?>("ChannelId")
+                    b.Property<Guid>("ChannelId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTimeOffset>("Created")
@@ -96,6 +96,9 @@ namespace Infrastructure.Migrations
                     b.Property<DateTime>("TimeSent")
                         .HasColumnType("datetime2");
 
+                    b.Property<bool>("Votable")
+                        .HasColumnType("bit");
+
                     b.HasKey("Id");
 
                     b.HasIndex("ChannelId");
@@ -103,142 +106,27 @@ namespace Infrastructure.Migrations
                     b.ToTable("Message");
                 });
 
-            modelBuilder.Entity("Domain.Aggregates.TopicAggregate.Approach", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTimeOffset>("Created")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("CreatedByUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("IsSoftDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<DateTimeOffset>("LastUpdated")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<string>("Name")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<byte[]>("RowVersion")
-                        .HasColumnType("varbinary(max)");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
-
-                    b.Property<Guid>("TeamId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("TopicId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("TopicId");
-
-                    b.ToTable("Approach");
-                });
-
-            modelBuilder.Entity("Domain.Aggregates.TopicAggregate.Reaction", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid?>("ApproachId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTimeOffset>("Created")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("CreatedByUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<bool>("IsSoftDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<DateTimeOffset>("LastUpdated")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<byte[]>("RowVersion")
-                        .HasColumnType("varbinary(max)");
-
-                    b.Property<Guid>("TeamId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ApproachId");
-
-                    b.ToTable("Reaction");
-                });
-
-            modelBuilder.Entity("Domain.Aggregates.TopicAggregate.Topic", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTimeOffset>("Created")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<Guid>("CreatedByUserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Goal")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("IsSoftDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<DateTimeOffset>("LastUpdated")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<string>("Name")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<byte[]>("RowVersion")
-                        .HasColumnType("varbinary(max)");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
-
-                    b.Property<Guid>("TeamId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<int>("Type")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Topics");
-                });
-
             modelBuilder.Entity("Domain.Aggregates.ChannelAggregate.Message", b =>
                 {
-                    b.HasOne("Domain.Aggregates.ChannelAggregate.Channel", null)
+                    b.HasOne("Domain.Aggregates.ChannelAggregate.Channel", "Channel")
                         .WithMany("Messages")
-                        .HasForeignKey("ChannelId");
+                        .HasForeignKey("ChannelId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
-                    b.OwnsMany("Domain.Aggregates.ChannelAggregate.Vote", "MakeTopicVotes", b1 =>
+                    b.OwnsMany("Domain.Aggregates.ChannelAggregate.Vote", "MakeMessageTopicVotes", b1 =>
                         {
                             b1.Property<Guid>("MessageId")
                                 .HasColumnType("uniqueidentifier");
 
-                            b1.Property<int>("Id")
+                            b1.Property<Guid>("Id")
                                 .ValueGeneratedOnAdd()
-                                .HasColumnType("int");
-
-                            SqlServerPropertyBuilderExtensions.UseIdentityColumn(b1.Property<int>("Id"), 1L, 1);
+                                .HasColumnType("uniqueidentifier");
 
                             b1.Property<Guid>("CreatedByUserId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<Guid>("TeamId")
                                 .HasColumnType("uniqueidentifier");
 
                             b1.Property<bool>("Yes")
@@ -252,38 +140,14 @@ namespace Infrastructure.Migrations
                                 .HasForeignKey("MessageId");
                         });
 
-                    b.Navigation("MakeTopicVotes");
-                });
+                    b.Navigation("Channel");
 
-            modelBuilder.Entity("Domain.Aggregates.TopicAggregate.Approach", b =>
-                {
-                    b.HasOne("Domain.Aggregates.TopicAggregate.Topic", null)
-                        .WithMany("Approaches")
-                        .HasForeignKey("TopicId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("Domain.Aggregates.TopicAggregate.Reaction", b =>
-                {
-                    b.HasOne("Domain.Aggregates.TopicAggregate.Approach", null)
-                        .WithMany("Reactions")
-                        .HasForeignKey("ApproachId");
+                    b.Navigation("MakeMessageTopicVotes");
                 });
 
             modelBuilder.Entity("Domain.Aggregates.ChannelAggregate.Channel", b =>
                 {
                     b.Navigation("Messages");
-                });
-
-            modelBuilder.Entity("Domain.Aggregates.TopicAggregate.Approach", b =>
-                {
-                    b.Navigation("Reactions");
-                });
-
-            modelBuilder.Entity("Domain.Aggregates.TopicAggregate.Topic", b =>
-                {
-                    b.Navigation("Approaches");
                 });
 #pragma warning restore 612, 618
         }
