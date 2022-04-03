@@ -34,6 +34,9 @@ namespace Infrastructure.Migrations
                     b.Property<Guid>("CreatedByUserId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("Goal")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool>("IsSoftDeleted")
                         .HasColumnType("bit");
 
