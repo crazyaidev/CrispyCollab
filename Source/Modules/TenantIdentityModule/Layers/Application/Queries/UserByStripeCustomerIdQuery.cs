@@ -1,12 +1,5 @@
-﻿using Modules.IdentityModule.Domain;
-using Modules.TenantIdentityModule.Domain;
-using Shared.Modules.Layers.Infrastructure.CQRS.Query;
-using Shared.Modules.Layers.Infrastructure.Identity;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Modules.TenantIdentityModule.Domain;
+using Shared.Infrastructure.CQRS.Query;
 
 namespace Shared.Modules.TenantIdentityModule.Application.Queries
 {

@@ -1,6 +1,6 @@
 ﻿using Modules.IdentityModule.Domain;
 using Modules.TenantIdentityModule.Domain;
-using Shared.Modules.Layers.Infrastructure.CQRS.Query;
+using Shared.Infrastructure.CQRS.Query;
 using System.Security.Claims;
 
 namespace Shared.Modules.TenantIdentityModule.Application.Queries

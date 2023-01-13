@@ -1,5 +1,5 @@
 ﻿using Modules.ChannelModule.Domain;
-using Shared.Modules.Layers.Infrastructure.CQRS.Query;
+using Shared.Infrastructure.CQRS.Query;
 
 namespace Modules.ChannelModule.Layers.Application.Queries
 {

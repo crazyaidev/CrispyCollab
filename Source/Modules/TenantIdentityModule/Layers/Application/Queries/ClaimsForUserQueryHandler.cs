@@ -1,6 +1,6 @@
 ﻿using Shared.SharedKernel.Constants;
 using Modules.TenantIdentityModule.Domain;
-using Shared.Modules.Layers.Application.CQRS.Query;
+using Shared.Infrastructure.CQRS.Query;
 using System.Security.Claims;
 using System.Threading;
 

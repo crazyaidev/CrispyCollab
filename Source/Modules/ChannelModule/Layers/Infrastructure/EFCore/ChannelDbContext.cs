@@ -1,7 +1,7 @@
-﻿using Shared.Modules.Layers.Infrastructure.EFCore;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Modules.ChannelModule.Domain;
+using Shared.Infrastructure.EFCore;
 
 namespace Modules.ChannelModule.Infrastructure.EFCore
 {

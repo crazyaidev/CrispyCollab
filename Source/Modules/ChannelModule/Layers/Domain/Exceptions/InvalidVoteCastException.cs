@@ -1,4 +1,4 @@
-﻿using Shared.Modules.Layers.Domain;
+﻿using Shared.Domain;
 
 namespace Modules.ChannelModule.Domain.Exceptions
 {

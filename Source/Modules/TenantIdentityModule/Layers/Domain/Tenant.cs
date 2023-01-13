@@ -1,7 +1,7 @@
 ﻿using Domain.Aggregates.TenantAggregate.Enums;
 using Domain.Aggregates.TenantAggregate.Exceptions;
-using Shared.Modules.Layers.Domain;
-using Shared.Modules.Layers.Domain.Attributes;
+using Shared.Domain;
+using Shared.Domain.Attributes;
 using Shared.SharedKernel.Authorization.Services;
 using SharedKernel.DomainKernel;
 

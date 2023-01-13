@@ -1,5 +1,5 @@
-﻿using Shared.Modules.Layers.Application.CQRS.DomainEvent;
-using Modules.ChannelModule.Domain.Events;
+﻿using Modules.ChannelModule.Domain.Events;
+using Shared.Infrastructure.CQRS.DomainEvent;
 
 namespace Modules.ChannelModule.Layers.Application.EventHandlers
 {

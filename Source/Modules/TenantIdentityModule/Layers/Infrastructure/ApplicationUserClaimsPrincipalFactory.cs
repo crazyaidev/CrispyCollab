@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Shared.SharedKernel.Constants;
 using System.Security.Claims;
-using Shared.Modules.Layers.Application.CQRS.Query;
+using Shared.Infrastructure.CQRS.Query;
 using Modules.IdentityModule.Domain;
 using Modules.TenantIdentityModule.Domain;
 

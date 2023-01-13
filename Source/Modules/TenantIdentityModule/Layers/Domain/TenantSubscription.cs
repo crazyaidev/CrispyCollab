@@ -1,5 +1,5 @@
 ﻿using Domain.Aggregates.TenantAggregate.Enums;
-using Shared.Modules.Layers.Domain;
+using Shared.Domain;
 
 namespace Modules.TenantIdentityModule.Domain
 {

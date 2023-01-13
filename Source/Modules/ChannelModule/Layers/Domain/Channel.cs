@@ -1,6 +1,6 @@
 ﻿using Modules.ChannelModule.Domain.Events;
-using Shared.Modules.Layers.Domain;
-using Shared.Modules.Layers.Domain.Attributes;
+using Shared.Domain;
+using Shared.Domain.Attributes;
 
 namespace Modules.ChannelModule.Domain
 {

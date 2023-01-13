@@ -1,8 +1,7 @@
-﻿using Shared.Modules.Layers.Application.CQRS.Command;
-using Shared.Modules.Layers.Infrastructure.Interfaces;
-using Modules.ChannelModule.Domain;
-using Shared.Modules.Layers.Infrastructure.CQRS.Command;
+﻿using Modules.ChannelModule.Domain;
 using Modules.ChannelModule.Infrastructure.EFCore;
+using Shared.Infrastructure.CQRS.Command;
+using Shared.Infrastructure.MultiTenancy.Services;
 
 namespace Modules.ChannelModule.Layers.Application.Commands
 {

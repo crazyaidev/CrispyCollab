@@ -1,6 +1,5 @@
-﻿using Shared.Modules.Layers.Application.CQRS.Query;
+﻿using Shared.Infrastructure.CQRS.Query;
 using Modules.ChannelModule.Domain;
-using Shared.Modules.Layers.Infrastructure.CQRS.Query;
 using Modules.ChannelModule.Infrastructure.EFCore;
 
 namespace Modules.ChannelModule.Layers.Application.Queries

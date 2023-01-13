@@ -1,4 +1,4 @@
-﻿using Shared.Modules.Layers.Domain;
+﻿using Shared.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
